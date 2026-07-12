@@ -9,7 +9,7 @@ import Navbar from './components/Navbar'
 
 function App() {
   return (
-    <div className='flex flex-col h-screen w-full px-4 max-w-7xl mx-auto'>
+    <div className='flex flex-col min-h-screen w-full px-4 max-w-7xl mx-auto'>
       <Navbar/>
       <Hero/>
       <About/>
