@@ -1,5 +1,5 @@
 import emailjs from "@emailjs/browser";
-import React, { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 
 function Contact() {
@@ -36,25 +36,25 @@ function Contact() {
         <p className='mx-auto text-center text-gray-400 mt-2 max-w-2xl'>Have a project in mind or want to discuss an opportunity? Feel free to reach out by filling out the form below.</p>
 
         <div className='mt-12 grid gap-10 grid-cols-1 lg:grid-cols-[1.05fr_0.95fr]'>
-          <div className='rounded-[2rem] bg-slate-950/90 border border-white/10 p-8 shadow-2xl'>
+          <div className='theme-surface rounded-[2rem] border p-8 shadow-2xl'>
             <h3 className='text-2xl font-semibold mb-6'>Send me a message</h3>
 
             <form ref={form} onSubmit={sendEmail} className='space-y-5'>
               <div>
-                <label htmlFor='name' className='mb-2 block text-sm font-medium text-gray-300'>Full Name</label>
-                <input id='name' type='text' name='name' placeholder='Your name' className='w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-purple-500' />
+                <label htmlFor='name' className='theme-muted mb-2 block text-sm font-medium'>Full Name</label>
+                <input id='name' type='text' name='name' required autoComplete='name' placeholder='Your name' className='theme-input w-full rounded-2xl border px-4 py-3 outline-none focus:border-purple-500' />
               </div>
               <div>
-                <label htmlFor='email' className='mb-2 block text-sm font-medium text-gray-300'>Email Address</label>
-                <input id='email' type='email' name='email' placeholder='example@email.com' className='w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-purple-500' />
+                <label htmlFor='email' className='theme-muted mb-2 block text-sm font-medium'>Email Address</label>
+                <input id='email' type='email' name='email' required autoComplete='email' placeholder='example@email.com' className='theme-input w-full rounded-2xl border px-4 py-3 outline-none focus:border-purple-500' />
               </div>
               <div>
-                <label htmlFor='subject' className='mb-2 block text-sm font-medium text-gray-300'>Subject</label>
-                <input id='subject' type='text' name='subject' placeholder='Project enquiry' className='w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-purple-500' />
+                <label htmlFor='subject' className='theme-muted mb-2 block text-sm font-medium'>Subject</label>
+                <input id='subject' type='text' name='subject' required placeholder='Project enquiry' className='theme-input w-full rounded-2xl border px-4 py-3 outline-none focus:border-purple-500' />
               </div>
               <div>
-                <label htmlFor='message' className='mb-2 block text-sm font-medium text-gray-300'>Message</label>
-                <textarea id='message' name='message' rows={6} placeholder='Write your message...' className='w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-purple-500' />
+                <label htmlFor='message' className='theme-muted mb-2 block text-sm font-medium'>Message</label>
+                <textarea id='message' name='message' rows={6} required placeholder='Write your message...' className='theme-input w-full rounded-2xl border px-4 py-3 outline-none focus:border-purple-500' />
               </div>
               {status === 'SUCCESS' && <p className='text-green-400'>Message sent — thank you!</p>}
               {status === 'ERROR' && <p className='text-red-400'>Send failed — please try again later.</p>}
@@ -62,17 +62,17 @@ function Contact() {
             </form>
           </div>
 
-          <div className='rounded-[2rem] bg-slate-950/90 border border-white/10 p-8 shadow-2xl text-gray-300'>
+          <div className='theme-surface theme-muted rounded-[2rem] border p-8 shadow-2xl'>
             <h3 className='text-2xl font-semibold mb-6'>Get in touch</h3>
-            <p className='text-gray-400 mb-6 leading-relaxed'>I’m available for freelance projects and full-time roles. Let’s build something great together.</p>
+            <p className='mb-6 leading-relaxed'>I’m available for freelance projects and full-time roles. Let’s build something great together.</p>
             <div className='space-y-5'>
               <div>
-                <p className='font-semibold text-white'>Email</p>
-                <p className='text-gray-400'>desolazeez03@gmail.com</p>
+                <p className='theme-text font-semibold'>Email</p>
+                <a className='text-purple-500 underline-offset-4 hover:underline' href='mailto:desolazeez03@gmail.com'>desolazeez03@gmail.com</a>
               </div>
               <div>
-                <p className='font-semibold text-white'>Phone</p>
-                <p className='text-gray-400'>+234 813-465-0402</p>
+                <p className='theme-text font-semibold'>Phone</p>
+                <a className='text-purple-500 underline-offset-4 hover:underline' href='tel:+2348134650402'>+234 813-465-0402</a>
               </div>
             </div>
           </div>
